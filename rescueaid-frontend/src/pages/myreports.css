@@ -1,0 +1,131 @@
+/* Main container */
+.my-reports-container {
+    min-height: 100vh;
+    padding: 50px 7%;
+    background: #f4f8fb;
+}
+
+/* Page heading */
+.my-reports-container h1 {
+    color: #192b55;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.reports-subtitle {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Reports list */
+.reports-list {
+    max-width: 950px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Individual report card */
+.report-item {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid #192b55;
+}
+
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.report-header h3 {
+    color: #192b55;
+    font-size: 20px;
+}
+
+.report-item p {
+    color: #475569;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+/* Status badges */
+.status-badge {
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.status-badge.pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-badge.under-review {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-badge.assigned {
+    background: #ede9fe;
+    color: #6b21a8;
+}
+
+.status-badge.in-progress {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.status-badge.resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Empty state */
+.no-reports {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 40px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 12px;
+    color: #64748b;
+}
+
+/* Loading and error messages */
+.reports-message {
+    text-align: center;
+    margin-top: 100px;
+    color: #192b55;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .my-reports-container {
+        padding: 30px 15px;
+    }
+
+    .report-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .report-item {
+        padding: 20px;
+    }
+}

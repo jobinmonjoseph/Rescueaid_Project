@@ -1,0 +1,209 @@
+/* Main page */
+.report-container {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    background: #f4f8fb;
+    padding: 50px 20px;
+    display: block;
+    color: #192b55;
+}
+
+/* Form card */
+.report-card {
+    width: 100%;
+    max-width: 750px;
+    box-sizing: border-box;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading */
+.report-card h1 {
+    text-align: center;
+    color: #192b55 !important;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.report-subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Form */
+.report-card form {
+    display: block;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+    width: 100%;
+}
+
+/* Labels */
+.form-group label {
+    font-weight: 600;
+    color: #192b55;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+/* Input fields */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    background: #ffffff;
+    color: #192b55;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Map instructions */
+.form-group p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+/* Map container */
+.location-picker {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.location-picker .leaflet-container {
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    z-index: 1;
+}
+
+/* Current location button */
+.current-location-btn {
+    margin-top: 12px;
+    padding: 11px 18px;
+    background: #192b55;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.current-location-btn:hover {
+    background: #263e75;
+}
+
+/* Selected coordinates text */
+.location-coordinates {
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Latitude and longitude */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Image upload */
+.form-group input[type="file"] {
+    cursor: pointer;
+    background: #f8fafc;
+}
+
+.form-group small {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* Submit button */
+.submit-report-btn {
+    width: 100%;
+    padding: 15px;
+    background: #16a34a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.submit-report-btn:hover {
+    background: #15803d;
+}
+
+.submit-report-btn:disabled {
+    background: #86c99b;
+    cursor: not-allowed;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .report-container {
+        padding: 25px 12px;
+    }
+
+    .report-card {
+        padding: 25px 18px;
+    }
+
+    .report-card h1 {
+        font-size: 24px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .location-picker .leaflet-container {
+        height: 300px;
+    }
+}
+
+.success-message {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+}
