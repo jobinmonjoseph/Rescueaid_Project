@@ -1,23 +1,23 @@
-from django.shortcuts import render
-
-# Create your views here.
 from django.shortcuts import get_object_or_404
+
 from rest_framework.views import APIView
-from rest_framework.permissions import IsAdminUser
+from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
-from rest_framework import status
+from rest_framework import status, generics
+from rest_framework.exceptions import PermissionDenied
 
 from project.models import VolunteerProfile
-from rescue_reports.models import HumanRescueReport, AnimalRescueReport
 
-from rest_framework import generics
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.exceptions import PermissionDenied
+from rescue_reports.models import (
+    HumanRescueReport,
+    AnimalRescueReport,
+)
 
 from rescue_reports.serializers import (
     HumanRescueReportSerializer,
     AnimalRescueReportSerializer,
 )
+
 
 class AssignVolunteerView(APIView):
     permission_classes = [IsAdminUser]
@@ -52,10 +52,10 @@ class AssignVolunteerView(APIView):
         else:
             report = get_object_or_404(AnimalRescueReport, id=report_id)
 
-        if report.status != "UNDER_REVIEW":
+        if report.status != "PENDING":
             return Response(
-        {"error": "Only reports under review can be assigned."},
-        status=status.HTTP_400_BAD_REQUEST
+                {"error": "Only pending reports can be assigned."},
+                status=status.HTTP_400_BAD_REQUEST
             )
 
         report.assigned_volunteer = volunteer_profile.user
@@ -63,7 +63,12 @@ class AssignVolunteerView(APIView):
         report.save()
 
         return Response(
-            {"message": "Volunteer assigned successfully."},
+            {
+                "message": "Volunteer assigned successfully.",
+                "report_id": report.id,
+                "volunteer": volunteer_profile.user.username,
+                "status": report.status
+            },
             status=status.HTTP_200_OK
         )
 
@@ -76,7 +81,9 @@ class MyAssignedHumanReportsView(generics.ListAPIView):
         user = self.request.user
 
         if user.role != "VOLUNTEER":
-            raise PermissionDenied("Only volunteers can view assigned reports.")
+            raise PermissionDenied(
+                "Only volunteers can view assigned reports."
+            )
 
         profile = VolunteerProfile.objects.filter(
             user=user,
@@ -84,7 +91,9 @@ class MyAssignedHumanReportsView(generics.ListAPIView):
         ).first()
 
         if profile is None:
-            raise PermissionDenied("Your volunteer account is not approved.")
+            raise PermissionDenied(
+                "Your volunteer account is not approved."
+            )
 
         return HumanRescueReport.objects.filter(
             assigned_volunteer=user
@@ -99,7 +108,9 @@ class MyAssignedAnimalReportsView(generics.ListAPIView):
         user = self.request.user
 
         if user.role != "VOLUNTEER":
-            raise PermissionDenied("Only volunteers can view assigned reports.")
+            raise PermissionDenied(
+                "Only volunteers can view assigned reports."
+            )
 
         profile = VolunteerProfile.objects.filter(
             user=user,
@@ -107,7 +118,9 @@ class MyAssignedAnimalReportsView(generics.ListAPIView):
         ).first()
 
         if profile is None:
-            raise PermissionDenied("Your volunteer account is not approved.")
+            raise PermissionDenied(
+                "Your volunteer account is not approved."
+            )
 
         return AnimalRescueReport.objects.filter(
             assigned_volunteer=user
@@ -121,11 +134,19 @@ class UpdateRescueReportStatusView(APIView):
         user = request.user
 
         if user.role != "VOLUNTEER":
-            raise PermissionDenied("Only volunteers can update rescue report status.")
-        profile = VolunteerProfile.objects.filter(user=user,is_approved=True).first()
+            raise PermissionDenied(
+                "Only volunteers can update rescue report status."
+            )
+
+        profile = VolunteerProfile.objects.filter(
+            user=user,
+            is_approved=True
+        ).first()
 
         if profile is None:
-            raise PermissionDenied("Your volunteer account is not approved.")
+            raise PermissionDenied(
+                "Your volunteer account is not approved."
+            )
 
         if report_type == "human":
             report = get_object_or_404(
@@ -133,28 +154,36 @@ class UpdateRescueReportStatusView(APIView):
                 id=report_id,
                 assigned_volunteer=user
             )
+
         elif report_type == "animal":
             report = get_object_or_404(
                 AnimalRescueReport,
                 id=report_id,
                 assigned_volunteer=user
             )
+
         else:
             return Response(
-                {"error": "report_type must be 'human' or 'animal'."},
+                {"error": "Invalid report type."},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
         new_status = request.data.get("status")
 
         allowed_transitions = {
-            "ASSIGNED": ["IN_PROGRESS"],
+            "ASSIGNED": ["UNDER_REVIEW"],
+            "UNDER_REVIEW": ["IN_PROGRESS"],
             "IN_PROGRESS": ["RESOLVED"],
         }
 
         if new_status not in allowed_transitions.get(report.status, []):
             return Response(
-                {"error": f"Cannot change status from {report.status} to {new_status}."},
+                {
+                    "error": (
+                        f"Cannot change status from {report.status} "
+                        f"to {new_status}."
+                    )
+                },
                 status=status.HTTP_400_BAD_REQUEST
             )
 
@@ -232,7 +261,7 @@ class PendingHumanReportsView(generics.ListAPIView):
 
     def get_queryset(self):
         return HumanRescueReport.objects.filter(
-            status__in=["PENDING", "UNDER_REVIEW"]
+            status="PENDING"
         ).order_by("-created_at")
 
 
@@ -242,28 +271,36 @@ class PendingAnimalReportsView(generics.ListAPIView):
 
     def get_queryset(self):
         return AnimalRescueReport.objects.filter(
-            status__in=["PENDING", "UNDER_REVIEW"]
+            status="PENDING"
         ).order_by("-created_at")
+
 
 class ReviewRescueReportView(APIView):
     permission_classes = [IsAdminUser]
 
     def patch(self, request, report_type, report_id):
         if report_type == "human":
-            report = get_object_or_404(HumanRescueReport, id=report_id)
+            report = get_object_or_404(
+                HumanRescueReport,
+                id=report_id
+            )
+
         elif report_type == "animal":
-            report = get_object_or_404(AnimalRescueReport, id=report_id)
+            report = get_object_or_404(
+                AnimalRescueReport,
+                id=report_id
+            )
+
         else:
             return Response(
-                {"error": "report_type must be 'human' or 'animal'."},
+                {"error": "Invalid report type."},
                 status=status.HTTP_400_BAD_REQUEST
             )
 
         new_status = request.data.get("status")
 
         allowed_transitions = {
-            "PENDING": ["UNDER_REVIEW", "REJECTED"],
-            "UNDER_REVIEW": ["REJECTED"],
+            "PENDING": ["REJECTED"],
         }
 
         if new_status not in allowed_transitions.get(report.status, []):
@@ -282,7 +319,7 @@ class ReviewRescueReportView(APIView):
 
         return Response(
             {
-                "message": "Report reviewed successfully.",
+                "message": "Report rejected successfully.",
                 "report_id": report.id,
                 "status": report.status
             },

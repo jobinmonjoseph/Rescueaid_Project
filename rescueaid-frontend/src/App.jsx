@@ -1,12 +1,15 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./Home.jsx";
-import Login from "./pages/login.jsx";
-import Register from "./pages/register.jsx";
-import Profile from "./pages/profile.jsx";
-import HumanReport from "./pages/humanreport.jsx";
+import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
+import Profile from "./pages/Profile.jsx";
+import HumanReport from "./pages/HumanReport.jsx";
 import AnimalReport from "./pages/animalreport.jsx";
-import MyReports from "./pages/myreports.jsx";
+import MyReports from "./pages/MyReports.jsx";
+import VolunteerDashboard from "./pages/VolunteerDashboard.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
 function App() {
   return (
     <BrowserRouter>
@@ -20,6 +23,9 @@ function App() {
         <Route path="/report/human" element={<HumanReport />} />
         <Route path="/report/animal" element={<AnimalReport />}/>
         <Route path="/my-reports" element={<MyReports />} />
+        <Route path="/volunteer-dashboard" element={<VolunteerDashboard />}/>
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:uidb64/:token" element={<ResetPassword />}/>
 
       </Routes>
     </BrowserRouter>

@@ -4,13 +4,11 @@ import "../App.css";
 function Profile() {
   return (
     <div className="profile-page">
-      {/* Header */}
       <div className="profile-header">
         <h1>My Profile</h1>
         <p>Manage your personal information and account details.</p>
       </div>
 
-      {/* Profile Card */}
       <div className="profile-card">
         <div className="profile-avatar">👤</div>
 
@@ -47,7 +45,7 @@ function Profile() {
 
           <div className="profile-field full-width">
             <label>Address</label>
-            <textarea placeholder="Enter your address" rows="3" />
+            <textarea placeholder="Enter your address" rows="2" />
           </div>
 
           <div className="profile-field full-width">
@@ -61,7 +59,6 @@ function Profile() {
           </div>
         </div>
 
-        {/* Buttons */}
         <div className="profile-actions">
           <button className="profile-save-btn">Save Changes</button>
 

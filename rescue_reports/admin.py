@@ -9,19 +9,16 @@ from .models import (
 )
 
 
-# Display human report images inside the human report
 class HumanRescueReportImageInline(admin.TabularInline):
     model = HumanRescueReportImage
     extra = 0
 
 
-# Display animal report images inside the animal report
 class AnimalRescueReportImageInline(admin.TabularInline):
     model = AnimalRescueReportImage
     extra = 0
 
 
-# Common functionality for rescue reports
 class RescueLocationAdminMixin:
 
     @admin.display(description="Report Name")
@@ -30,7 +27,6 @@ class RescueLocationAdminMixin:
 
     @admin.display(description="Rescue Location")
     def location_directions(self, obj):
-
         if obj.latitude is None or obj.longitude is None:
             return "Location not available"
 
@@ -44,14 +40,18 @@ class RescueLocationAdminMixin:
             maps_url
         )
 
+    def save_model(self, request, obj, form, change):
+        if obj.assigned_volunteer and obj.status == "PENDING":
+            obj.status = "ASSIGNED"
 
-# Human Rescue Report Admin
+        super().save_model(request, obj, form, change)
+
+
 @admin.register(HumanRescueReport)
 class HumanRescueReportAdmin(
     RescueLocationAdminMixin,
     admin.ModelAdmin
 ):
-
     list_display = (
         "id",
         "report_name",
@@ -62,26 +62,19 @@ class HumanRescueReportAdmin(
         "created_at",
     )
 
-    # Both ID and report name are clickable
     list_display_links = ("id", "report_name")
-
     readonly_fields = ("location_directions",)
-
-    # Display images inside the report
     inlines = [HumanRescueReportImageInline]
 
-    # Prevent manual report creation
     def has_add_permission(self, request):
         return False
 
 
-# Animal Rescue Report Admin
 @admin.register(AnimalRescueReport)
 class AnimalRescueReportAdmin(
     RescueLocationAdminMixin,
     admin.ModelAdmin
 ):
-
     list_display = (
         "id",
         "report_name",
@@ -92,14 +85,9 @@ class AnimalRescueReportAdmin(
         "created_at",
     )
 
-    # Both ID and report name are clickable
     list_display_links = ("id", "report_name")
-
     readonly_fields = ("location_directions",)
-
-    # Display images inside the report
     inlines = [AnimalRescueReportImageInline]
 
-    # Prevent manual report creation
     def has_add_permission(self, request):
         return False

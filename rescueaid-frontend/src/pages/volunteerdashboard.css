@@ -1,0 +1,255 @@
+.volunteer-dashboard {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #effcf6, #f0f9ff);
+    font-family: Arial, sans-serif;
+}
+
+/* Header */
+
+.volunteer-header {
+    background: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.volunteer-header h2 {
+    color: #192b55;
+    font-size: 25px;
+    margin: 0;
+}
+
+.volunteer-header h2 span {
+    color: #16a34a;
+}
+
+.volunteer-header p {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+/* Main */
+
+.volunteer-main {
+    padding: 35px 8%;
+}
+
+.volunteer-main > h1 {
+    color: #192b55;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.volunteer-main > p {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* Statistics */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border-top: 4px solid #16a34a;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.stat-card h2 {
+    color: #192b55;
+    font-size: 29px;
+    margin-top: 10px;
+}
+
+/* Report Sections */
+
+.assigned-reports > h2 {
+    color: #192b55;
+    font-size: 21px;
+    margin: 30px 0 16px;
+}
+
+/* Report Card */
+
+.volunteer-report-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    border-left: 4px solid #16a34a;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+}
+
+.report-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.report-card-header h3 {
+    color: #192b55;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.report-category {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Details */
+
+.report-details p {
+    color: #475569;
+    font-size: 14px;
+    margin: 9px 0;
+    line-height: 1.5;
+}
+
+.report-details strong {
+    color: #192b55;
+}
+
+/* Status Badges */
+
+.status-badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.status-badge.assigned {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-badge.in-progress {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+.status-badge.resolved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Images */
+
+.report-images {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.report-images img {
+    width: 100px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Action Buttons */
+
+.report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.report-actions button {
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.direction-btn {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.start-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.resolve-btn {
+    background: #192b55;
+    color: white;
+}
+
+.report-actions button:hover {
+    opacity: 0.85;
+}
+
+.report-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Empty Message */
+
+.empty-message {
+    background: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.dashboard-message {
+    text-align: center;
+    margin-top: 100px;
+    color: #192b55;
+}
+
+/* Responsive */
+
+@media(max-width: 768px) {
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .volunteer-main {
+        padding: 25px 5%;
+    }
+
+    .report-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .volunteer-header {
+        padding: 18px 5%;
+    }
+
+}
